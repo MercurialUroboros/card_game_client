@@ -9,7 +9,8 @@ export class SocketService {
   private errorCallbacks: ((data: { message: string }) => void)[] = [];
 
   constructor() {
-    this.socket = io("http://localhost:3000");
+    const serverUrl = import.meta.env.VITE_SERVER_URL || "http://localhost:3000";
+    this.socket = io(serverUrl);
 
     this.socket.on("game-start", (state: ClientGameState) => {
       this.gameStartCallbacks.forEach((cb) => cb(state));
